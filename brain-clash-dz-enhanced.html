@@ -1,0 +1,1125 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧠 Brain Clash DZ - 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* خلفية متحركة */
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  animation: float 15s infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* الشعار والعنوان */
+.logo {
+  text-align: center;
+  margin-bottom: 30px;
+  animation: logoEntrance 1s ease;
+}
+
+@keyframes logoEntrance {
+  0% { opacity: 0; transform: scale(0.5) rotateY(180deg); }
+  100% { opacity: 1; transform: scale(1) rotateY(0deg); }
+}
+
+h1 {
+  font-weight: 900;
+  font-size: 42px;
+  background: linear-gradient(45deg, #00f5a0, #00d9f5, #ff0080, #ffcc00);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s ease infinite;
+  text-shadow: 0 0 30px rgba(0, 245, 160, 0.5);
+  margin-bottom: 10px;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #00d9f5;
+  letter-spacing: 2px;
+}
+
+/* البطاقات */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  margin-top: 20px;
+  animation: cardSlideIn 0.6s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes cardSlideIn {
+  0% { opacity: 0; transform: translateY(50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* الأزرار */
+button {
+  width: 100%;
+  padding: 18px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 20px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+button:active {
+  transform: translateY(-2px);
+}
+
+/* أزرار المستويات */
+.level-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.level-btn.easy {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.level-btn.medium {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.level-btn.hard {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+/* أزرار الإجابات */
+.answer-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.answer-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.correct {
+  background: linear-gradient(135deg, #00c853 0%, #b2ff59 100%) !important;
+  animation: correctPulse 0.6s ease;
+}
+
+.wrong {
+  background: linear-gradient(135deg, #d50000 0%, #ff5252 100%) !important;
+  animation: wrongShake 0.6s ease;
+}
+
+@keyframes correctPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+/* الوقت والنقاط */
+.game-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.info-box {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 12px 20px;
+  border-radius: 15px;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#timer {
+  color: #ffd600;
+  animation: timerPulse 1s infinite;
+}
+
+#timer.warning {
+  color: #ff1744;
+  animation: timerWarning 0.5s infinite;
+}
+
+@keyframes timerPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes timerWarning {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+#score {
+  color: #00f5a0;
+}
+
+#combo {
+  color: #ff0080;
+}
+
+/* شريط التقدم */
+.progress-container {
+  margin: 20px 0;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #00d9f5;
+}
+
+.progress-bar {
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00f5a0, #00d9f5);
+  transition: width 0.4s ease;
+  position: relative;
+  box-shadow: 0 0 10px rgba(0, 245, 160, 0.5);
+}
+
+.progress::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* السؤال */
+.question-container {
+  margin: 25px 0;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#question {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  animation: questionFadeIn 0.5s ease;
+  text-align: center;
+}
+
+@keyframes questionFadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* القوى الخارقة */
+.powerups {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.powerup-btn {
+  width: auto;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #ff6b6b, #feca57);
+  border-radius: 15px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.powerup-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.powerup-btn:not(:disabled):hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* النجوم والإنجازات */
+.stars {
+  font-size: 48px;
+  margin: 20px 0;
+  animation: starsAnimation 1s ease;
+}
+
+@keyframes starsAnimation {
+  0% { transform: scale(0) rotate(-180deg); }
+  50% { transform: scale(1.2) rotate(180deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* لوحة المتصدرين */
+.leaderboard {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 20px;
+  margin: 20px 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.leaderboard-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  margin: 8px 0;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  transition: all 0.3s;
+}
+
+.leaderboard-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(-5px);
+}
+
+.leaderboard-item.top1 {
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #000;
+  font-weight: 800;
+}
+
+.leaderboard-item.top2 {
+  background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+  color: #000;
+  font-weight: 700;
+}
+
+.leaderboard-item.top3 {
+  background: linear-gradient(135deg, #cd7f32, #e6a962);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* إدخال الاسم */
+input[type="text"] {
+  width: 100%;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 18px;
+  font-family: 'Cairo', sans-serif;
+  transition: all 0.3s;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #00f5a0;
+  box-shadow: 0 0 20px rgba(0, 245, 160, 0.3);
+}
+
+input[type="text"]::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* الإخفاء */
+.hidden {
+  display: none !important;
+}
+
+/* تأثيرات الجسيمات */
+.particle-effect {
+  position: fixed;
+  pointer-events: none;
+  font-size: 24px;
+  animation: particleFloat 1s ease-out forwards;
+  z-index: 1000;
+}
+
+@keyframes particleFloat {
+  0% { 
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% { 
+    transform: translateY(-100px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* إحصائيات أفضل النتائج */
+.best-score-display {
+  text-align: center;
+  margin: 15px 0;
+  font-size: 18px;
+  color: #ffd600;
+  font-weight: 700;
+}
+
+/* أزرار التحكم */
+.control-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.control-buttons button {
+  flex: 1;
+}
+
+/* رسائل التشجيع */
+.encouragement {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(0, 0, 0, 0.9);
+  padding: 30px 50px;
+  border-radius: 20px;
+  font-size: 32px;
+  font-weight: 800;
+  z-index: 2000;
+  animation: encouragementPop 1s ease;
+  pointer-events: none;
+}
+
+@keyframes encouragementPop {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+}
+
+/* الوضع الداكن المحسّن */
+@media (max-width: 600px) {
+  h1 { font-size: 32px; }
+  .card { padding: 20px; }
+  button { font-size: 16px; padding: 15px; }
+  #question { font-size: 20px; }
+}
+
+/* سكرول مخصص */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #00f5a0, #00d9f5);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #00d9f5, #00f5a0);
+}
+</style>
+</head>
+<body>
+
+<!-- الخلفية المتحركة -->
+<div class="animated-bg" id="animatedBg"></div>
+
+<div class="container">
+  <!-- الشعار -->
+  <div class="logo">
+    <h1>🧠 Brain Clash DZ</h1>
+    <p class="subtitle">العب • تعلم • تحدى</p>
+  </div>
+
+  <!-- شاشة البداية -->
+  <div id="startScreen" class="card">
+    <h3 style="margin-bottom: 25px; font-size: 24px;">🎮 اختر مستوى التحدي</h3>
+    <button class="level-btn easy" onclick="startGame('easy')">
+      📘 ابتدائي - سهل وممتع
+    </button>
+    <button class="level-btn medium" onclick="startGame('medium')">
+      📗 متوسط - اختبر معلوماتك
+    </button>
+    <button class="level-btn hard" onclick="startGame('hard')">
+      📕 ثانوي - للمحترفين فقط
+    </button>
+    <div class="best-score-display">
+      🏆 أفضل نتيجة: <span id="bestScore">0</span>
+    </div>
+  </div>
+
+  <!-- شاشة اللعبة -->
+  <div id="quizScreen" class="card hidden">
+    <div class="game-info">
+      <div class="info-box">
+        <span>⏱️</span>
+        <span id="timer">20</span>
+      </div>
+      <div class="info-box">
+        <span>💎</span>
+        <span id="score">0</span>
+      </div>
+      <div class="info-box">
+        <span>🔥</span>
+        <span id="combo">×1</span>
+      </div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-label">
+        <span>السؤال <span id="currentQ">1</span> من <span id="totalQ">15</span></span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+    </div>
+
+    <!-- القوى الخارقة -->
+    <div class="powerups">
+      <button class="powerup-btn" id="fiftyFifty" onclick="useFiftyFifty()">
+        ⚡ 50/50 (<span id="fiftyCount">2</span>)
+      </button>
+      <button class="powerup-btn" id="addTime" onclick="useAddTime()">
+        ⏰ +10 ثواني (<span id="timeCount">2</span>)
+      </button>
+      <button class="powerup-btn" id="skipQuestion" onclick="useSkip()">
+        ⏭️ تخطي (<span id="skipCount">1</span>)
+      </button>
+    </div>
+
+    <div class="question-container">
+      <h3 id="question">جاري تحميل السؤال...</h3>
+    </div>
+
+    <div id="answers"></div>
+
+    <div class="control-buttons">
+      <button onclick="nextQuestion()" style="background: linear-gradient(135deg, #00f5a0, #00d9f5);">
+        ⏭️ التالي
+      </button>
+      <button onclick="restartGame()" style="background: linear-gradient(135deg, #ff6b6b, #feca57);">
+        🔙 رجوع
+      </button>
+    </div>
+  </div>
+
+  <!-- شاشة النهاية -->
+  <div id="endScreen" class="card hidden">
+    <h2 style="font-size: 32px; margin-bottom: 20px;">🎉 انتهت اللعبة</h2>
+    <div class="stars" id="stars"></div>
+    <p id="finalScore" style="font-size: 28px; font-weight: 800; margin: 20px 0;"></p>
+    <p id="encouragementText" style="font-size: 18px; color: #00d9f5; margin-bottom: 20px;"></p>
+    
+    <div>
+      <input type="text" id="playerName" placeholder="✍️ اكتب اسمك هنا">
+      <button onclick="submitScore()" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+        💾 حفظ النتيجة
+      </button>
+    </div>
+
+    <h3 style="margin-top: 30px; font-size: 22px;">🏆 أفضل 10 لاعبين</h3>
+    <div class="leaderboard" id="leaderboard">
+      <p style="text-align: center; color: rgba(255,255,255,0.5);">جاري التحميل...</p>
+    </div>
+
+    <button onclick="restartGame()" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+      🎮 إعادة اللعب
+    </button>
+  </div>
+</div>
+
+<!-- Firebase SDK v9 -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getDatabase, ref, push, query, orderByChild, limitToLast, onValue } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+// Firebase Configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBSvvs9RByJY7-VZcHnYZUU2imI0ih2Zfg",
+  authDomain: "braibcachdz.firebaseapp.com",
+  databaseURL: "https://braibcachdz-default-rtdb.firebaseio.com",
+  projectId: "braibcachdz",
+  storageBucket: "braibcachdz.firebasestorage.app",
+  messagingSenderId: "161137862481",
+  appId: "1:161137862481:web:8ebd3ed55438c7f6a6d570",
+  measurementId: "G-VZFWD3WJVE"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+// الأصوات المحسّنة
+let correctSound = new Audio("https://actions.google.com/sounds/v1/cartoon/siren_whistle.ogg");
+let wrongSound = new Audio("https://actions.google.com/sounds/v1/cartoon/crash.ogg");
+let powerupSound = new Audio("https://actions.google.com/sounds/v1/cartoon/pop.ogg");
+let gameOverSound = new Audio("https://actions.google.com/sounds/v1/cartoon/trumpet_fanfare.ogg");
+
+// الخلفية المتحركة
+function createParticles() {
+  const bg = document.getElementById('animatedBg');
+  for (let i = 0; i < 30; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.width = (Math.random() * 10 + 5) + 'px';
+    particle.style.height = particle.style.width;
+    particle.style.animationDelay = Math.random() * 15 + 's';
+    particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+    bg.appendChild(particle);
+  }
+}
+createParticles();
+
+// البيانات
+let allQuestions = {
+  easy: [
+    {q:"5 × 6 = ؟",a:["30","20","25","35"],c:0},
+    {q:"عاصمة الجزائر؟",a:["الجزائر","وهران","قسنطينة","عنابة"],c:0},
+    {q:"7 + 8 = ؟",a:["15","14","16","13"],c:0},
+    {q:"كم عدد أيام الأسبوع؟",a:["7","5","6","8"],c:0},
+    {q:"3 × 3 = ؟",a:["9","6","8","12"],c:0},
+    {q:"10 ÷ 2 = ؟",a:["5","4","6","3"],c:0},
+    {q:"أكبر كوكب في المجموعة الشمسية؟",a:["المشتري","المريخ","الأرض","زحل"],c:0},
+    {q:"كم شهر في السنة؟",a:["12","10","11","13"],c:0},
+    {q:"2 + 2 = ؟",a:["4","3","5","6"],c:0},
+    {q:"أول حرف في الأبجدية العربية؟",a:["أ","ب","ت","ج"],c:0},
+    {q:"عاصمة فرنسا؟",a:["باريس","ليون","مرسيليا","نيس"],c:0},
+    {q:"كم عدد ألوان قوس قزح؟",a:["7","6","8","5"],c:0},
+    {q:"5 + 5 = ؟",a:["10","9","11","8"],c:0},
+    {q:"كم عدد القارات في العالم؟",a:["7","6","8","5"],c:0},
+    {q:"الحيوان الذي يعتبر ملك الغابة؟",a:["الأسد","النمر","الفهد","الدب"],c:0}
+  ],
+  medium: [
+    {q:"12 × 8 = ؟",a:["96","88","100","104"],c:0},
+    {q:"كم عدد قارات العالم؟",a:["7","5","6","8"],c:0},
+    {q:"15 ÷ 3 = ؟",a:["5","4","6","3"],c:0},
+    {q:"3² = ؟",a:["9","6","12","8"],c:0},
+    {q:"أين تقع الأهرامات الشهيرة؟",a:["مصر","السعودية","اليمن","العراق"],c:0},
+    {q:"5 × 7 = ؟",a:["35","30","36","40"],c:0},
+    {q:"كم عدد الكواكب في المجموعة الشمسية؟",a:["8","7","9","10"],c:0},
+    {q:"9 ÷ 3 = ؟",a:["3","2","4","5"],c:0},
+    {q:"أكبر قارة في العالم؟",a:["آسيا","أفريقيا","أوروبا","أمريكا"],c:0},
+    {q:"11 + 12 = ؟",a:["23","22","24","25"],c:0},
+    {q:"عاصمة إسبانيا؟",a:["مدريد","برشلونة","إشبيلية","فالنسيا"],c:0},
+    {q:"7 × 6 = ؟",a:["42","36","48","40"],c:0},
+    {q:"8² = ؟",a:["64","72","56","60"],c:0},
+    {q:"من اخترع المصباح الكهربائي؟",a:["توماس إديسون","نيكولا تسلا","ألبرت أينشتاين","إسحاق نيوتن"],c:0},
+    {q:"كم عدد الحروف في الأبجدية العربية؟",a:["28","29","27","26"],c:0}
+  ],
+  hard: [
+    {q:"الجذر التربيعي لـ 144؟",a:["12","10","11","14"],c:0},
+    {q:"من مكتشف قانون الجاذبية؟",a:["إسحاق نيوتن","ألبرت أينشتاين","غاليليو","كوبرنيكوس"],c:0},
+    {q:"5³ = ؟",a:["125","120","130","115"],c:0},
+    {q:"حل المعادلة: 2x + 5 = 15, x = ؟",a:["5","4","6","7"],c:0},
+    {q:"أين تقع مدينة البتراء الأثرية؟",a:["الأردن","سوريا","مصر","العراق"],c:0},
+    {q:"متى بدأت الثورة الفرنسية؟",a:["1789","1776","1804","1799"],c:0},
+    {q:"الرمز الكيميائي للماء؟",a:["H2O","HO2","OH","H3O"],c:0},
+    {q:"كم عدد عظام جسم الإنسان البالغ؟",a:["206","200","210","195"],c:0},
+    {q:"أين يقع جبل إيفرست؟",a:["نيبال","الصين","الهند","باكستان"],c:0},
+    {q:"ما هو أسرع حيوان بري؟",a:["الفهد","الظبي","الأسد","الحصان"],c:0},
+    {q:"من كتب رواية البؤساء؟",a:["فيكتور هوغو","شكسبير","تولستوي","دوستويفسكي"],c:0},
+    {q:"حل المعادلة: x² = 49, x = ؟",a:["7","6","-7","8"],c:0},
+    {q:"كم عدد حروف الأبجدية الإنجليزية؟",a:["26","25","27","24"],c:0},
+    {q:"أكبر دولة في العالم من حيث المساحة؟",a:["روسيا","كندا","الصين","أمريكا"],c:0},
+    {q:"في أي عام هبط الإنسان على سطح القمر؟",a:["1969","1968","1970","1971"],c:0}
+  ]
+};
+
+// متغيرات اللعبة
+let questions = [];
+let currentIndex = 0;
+let score = 0;
+let timer;
+let timeLeft = 20;
+let combo = 1;
+let correctAnswers = 0;
+let currentLevel = '';
+
+// القوى الخارقة
+let fiftyFiftyCount = 2;
+let addTimeCount = 2;
+let skipCount = 1;
+
+// أفضل نتيجة
+let bestScore = localStorage.getItem("bestScore") || 0;
+document.getElementById("bestScore").innerText = bestScore;
+
+// بدء اللعبة
+window.startGame = function(level) {
+  currentLevel = level;
+  questions = shuffleArray([...allQuestions[level]]);
+  currentIndex = 0;
+  score = 0;
+  combo = 1;
+  correctAnswers = 0;
+  fiftyFiftyCount = 2;
+  addTimeCount = 2;
+  skipCount = 1;
+  
+  updatePowerupCounts();
+  
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  document.getElementById("totalQ").innerText = questions.length;
+  
+  showQuestion();
+}
+
+// خلط الأسئلة
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+// عرض السؤال
+function showQuestion() {
+  resetState();
+  
+  let q = questions[currentIndex];
+  document.getElementById("question").innerText = q.q;
+  document.getElementById("currentQ").innerText = currentIndex + 1;
+  
+  // شريط التقدم
+  let progressPercent = ((currentIndex + 1) / questions.length) * 100;
+  document.getElementById("progress").style.width = progressPercent + "%";
+  document.getElementById("progressPercent").innerText = Math.round(progressPercent) + "%";
+  
+  // الإجابات
+  let answers = shuffleArray([...q.a]);
+  answers.forEach((answer, index) => {
+    let btn = document.createElement("button");
+    btn.innerText = answer;
+    btn.classList.add("answer-btn");
+    btn.onclick = () => selectAnswer(btn, answer, q.a[q.c]);
+    document.getElementById("answers").appendChild(btn);
+  });
+  
+  startTimer();
+}
+
+// إعادة تعيين
+function resetState() {
+  document.getElementById("answers").innerHTML = "";
+  timeLeft = 20;
+  updateTimerDisplay();
+  clearInterval(timer);
+  enablePowerups();
+}
+
+// تحديث عرض المؤقت
+function updateTimerDisplay() {
+  document.getElementById("timer").innerText = timeLeft;
+  if (timeLeft <= 5) {
+    document.getElementById("timer").classList.add("warning");
+  } else {
+    document.getElementById("timer").classList.remove("warning");
+  }
+}
+
+// المؤقت
+function startTimer() {
+  timer = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      autoSelectWrong();
+    }
+  }, 1000);
+}
+
+// اختيار تلقائي عند انتهاء الوقت
+function autoSelectWrong() {
+  let buttons = document.querySelectorAll(".answer-btn");
+  let correctAnswer = questions[currentIndex].a[questions[currentIndex].c];
+  
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    if (btn.innerText === correctAnswer) {
+      btn.classList.add("correct");
+    }
+  });
+  
+  wrongSound.play();
+  combo = 1;
+  updateComboDisplay();
+  showEncouragement("⏰ انتهى الوقت!");
+}
+
+// اختيار إجابة
+function selectAnswer(button, selectedAnswer, correctAnswer) {
+  clearInterval(timer);
+  disablePowerups();
+  
+  let buttons = document.querySelectorAll(".answer-btn");
+  buttons.forEach(btn => btn.disabled = true);
+  
+  if (selectedAnswer === correctAnswer) {
+    button.classList.add("correct");
+    correctSound.play();
+    
+    // حساب النقاط مع الكومبو
+    let points = 10 * combo;
+    if (timeLeft > 15) points += 5; // بونص السرعة
+    score += points;
+    
+    correctAnswers++;
+    combo++;
+    
+    createParticleEffect("✨", button);
+    showEncouragement(getRandomEncouragement());
+  } else {
+    button.classList.add("wrong");
+    buttons.forEach(btn => {
+      if (btn.innerText === correctAnswer) {
+        btn.classList.add("correct");
+      }
+    });
+    wrongSound.play();
+    combo = 1;
+    showEncouragement("❌ حاول مرة أخرى");
+  }
+  
+  updateScoreDisplay();
+  updateComboDisplay();
+}
+
+// تحديث النقاط
+function updateScoreDisplay() {
+  document.getElementById("score").innerText = score;
+}
+
+// تحديث الكومبو
+function updateComboDisplay() {
+  document.getElementById("combo").innerText = "×" + combo;
+}
+
+// رسائل التشجيع
+function getRandomEncouragement() {
+  const messages = ["🎉 رائع!", "🔥 ممتاز!", "⚡ مذهل!", "💯 عظيم!", "🌟 ولا أروع!", "👏 أحسنت!"];
+  return messages[Math.floor(Math.random() * messages.length)];
+}
+
+function showEncouragement(text) {
+  const div = document.createElement('div');
+  div.className = 'encouragement';
+  div.innerText = text;
+  document.body.appendChild(div);
+  
+  setTimeout(() => {
+    div.remove();
+  }, 1000);
+}
+
+// تأثير الجسيمات
+function createParticleEffect(emoji, button) {
+  const rect = button.getBoundingClientRect();
+  for (let i = 0; i < 10; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle-effect';
+    particle.innerText = emoji;
+    particle.style.left = (rect.left + rect.width / 2) + 'px';
+    particle.style.top = (rect.top + rect.height / 2) + 'px';
+    particle.style.animationDelay = (i * 0.1) + 's';
+    document.body.appendChild(particle);
+    
+    setTimeout(() => particle.remove(), 1000);
+  }
+}
+
+// القوى الخارقة
+function updatePowerupCounts() {
+  document.getElementById("fiftyCount").innerText = fiftyFiftyCount;
+  document.getElementById("timeCount").innerText = addTimeCount;
+  document.getElementById("skipCount").innerText = skipCount;
+  
+  document.getElementById("fiftyFifty").disabled = fiftyFiftyCount === 0;
+  document.getElementById("addTime").disabled = addTimeCount === 0;
+  document.getElementById("skipQuestion").disabled = skipCount === 0;
+}
+
+function disablePowerups() {
+  document.getElementById("fiftyFifty").disabled = true;
+  document.getElementById("addTime").disabled = true;
+  document.getElementById("skipQuestion").disabled = true;
+}
+
+function enablePowerups() {
+  updatePowerupCounts();
+}
+
+window.useFiftyFifty = function() {
+  if (fiftyFiftyCount > 0) {
+    fiftyFiftyCount--;
+    powerupSound.play();
+    
+    let buttons = Array.from(document.querySelectorAll(".answer-btn"));
+    let correctAnswer = questions[currentIndex].a[questions[currentIndex].c];
+    let wrongButtons = buttons.filter(btn => btn.innerText !== correctAnswer);
+    
+    // إخفاء إجابتين خاطئتين
+    for (let i = 0; i < 2 && i < wrongButtons.length; i++) {
+      wrongButtons[i].style.display = 'none';
+    }
+    
+    updatePowerupCounts();
+    showEncouragement("⚡ 50/50 مفعّل!");
+  }
+}
+
+window.useAddTime = function() {
+  if (addTimeCount > 0) {
+    addTimeCount--;
+    timeLeft += 10;
+    powerupSound.play();
+    updateTimerDisplay();
+    updatePowerupCounts();
+    showEncouragement("⏰ +10 ثواني!");
+  }
+}
+
+window.useSkip = function() {
+  if (skipCount > 0) {
+    skipCount--;
+    powerupSound.play();
+    updatePowerupCounts();
+    showEncouragement("⏭️ تم التخطي!");
+    nextQuestion();
+  }
+}
+
+// السؤال التالي
+window.nextQuestion = function() {
+  currentIndex++;
+  if (currentIndex < questions.length) {
+    showQuestion();
+  } else {
+    endGame();
+  }
+}
+
+// نهاية اللعبة
+function endGame() {
+  gameOverSound.play();
+  
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("endScreen").classList.remove("hidden");
+  document.getElementById("finalScore").innerText = "🎯 نتيجتك: " + score + " نقطة";
+  
+  // النجوم
+  let percentage = (correctAnswers / questions.length) * 100;
+  let starDisplay = "";
+  let encouragement = "";
+  
+  if (percentage >= 90) {
+    starDisplay = "⭐⭐⭐";
+    encouragement = "أنت عبقري! 🧠✨";
+  } else if (percentage >= 70) {
+    starDisplay = "⭐⭐";
+    encouragement = "ممتاز جداً! 👏";
+  } else if (percentage >= 50) {
+    starDisplay = "⭐";
+    encouragement = "جيد! يمكنك أن تفعل أفضل! 💪";
+  } else {
+    starDisplay = "📖";
+    encouragement = "لا بأس، استمر في التعلم! 📚";
+  }
+  
+  document.getElementById("stars").innerText = starDisplay;
+  document.getElementById("encouragementText").innerText = encouragement;
+  
+  // حفظ أفضل نتيجة
+  if (score > bestScore) {
+    bestScore = score;
+    localStorage.setItem("bestScore", score);
+    document.getElementById("bestScore").innerText = bestScore;
+    showEncouragement("🏆 رقم قياسي جديد!");
+  }
+  
+  loadLeaderboard();
+}
+
+// إعادة اللعبة
+window.restartGame = function() {
+  location.reload();
+}
+
+// Firebase - حفظ النتيجة
+function saveScore(name, score, level) {
+  const timestamp = new Date().toISOString();
+  push(ref(database, "scores"), {
+    name,
+    score,
+    level,
+    timestamp
+  });
+}
+
+// Firebase - تحميل لوحة المتصدرين
+function loadLeaderboard() {
+  const q = query(ref(database, "scores"), orderByChild("score"), limitToLast(10));
+  onValue(q, (snapshot) => {
+    let leaderboardHTML = "";
+    let rank = 1;
+    let scores = [];
+    
+    snapshot.forEach((child) => {
+      scores.push(child.val());
+    });
+    
+    scores.reverse().forEach((data) => {
+      let itemClass = "leaderboard-item";
+      if (rank === 1) itemClass += " top1";
+      else if (rank === 2) itemClass += " top2";
+      else if (rank === 3) itemClass += " top3";
+      
+      let medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : "🏅";
+      
+      leaderboardHTML += `
+        <div class="${itemClass}">
+          <span>${medal} ${rank}. ${data.name}</span>
+          <span>${data.score} 💎</span>
+        </div>
+      `;
+      rank++;
+    });
+    
+    document.getElementById("leaderboard").innerHTML = leaderboardHTML || '<p style="text-align:center;">لا توجد نتائج بعد</p>';
+  });
+}
+
+// حفظ النتيجة
+window.submitScore = function() {
+  let name = document.getElementById("playerName").value.trim();
+  if (name !== "") {
+    saveScore(name, score, currentLevel);
+    document.getElementById("playerName").value = "";
+    showEncouragement("💾 تم حفظ النتيجة!");
+    setTimeout(() => loadLeaderboard(), 500);
+  } else {
+    showEncouragement("⚠️ أدخل اسمك أولاً!");
+  }
+}
+
+// تحميل اللوحة عند بدء الصفحة
+loadLeaderboard();
+</script>
+
+</body>
+</html>
